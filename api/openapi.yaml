@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info:
+  title: Example API
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      responses:
+        '200':
+          description: OK
+  /tasks:
+    get:
+      operationId: listTasks
+      responses:
+        '200':
+          description: tasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Task' }
+    post:
+      operationId: createTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NewTask' }
+      responses:
+        '201':
+          description: created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Task' }
+        '400':
+          description: invalid input
+  /tasks/{id}:
+    get:
+      operationId: getTask
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: task
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Task' }
+        '404':
+          description: not found
+components:
+  schemas:
+    Task:
+      type: object
+      required: [id, title, done]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        done: { type: boolean }
+    NewTask:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string, minLength: 1 }

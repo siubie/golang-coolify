@@ -1,0 +1,6 @@
+package: gen
+output: internal/transport/http/gen/api.gen.go
+generate:
+  models: true
+  std-http-server: true
+  embedded-spec: true
